@@ -1,0 +1,596 @@
+/* ===============================
+   RESET + VARIÁVEIS FUTURISTAS
+================================ */
+:root {
+    --neon: #ff3b3b;
+    --neon-soft: rgba(255, 59, 59, 0.4);
+    --glass: rgba(20, 20, 20, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url('assets/Gemini_Generated_Image_9txj539txj539txj.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===============================
+   NAVBAR FUTURISTA
+================================ */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 30px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--neon);
+    text-shadow: 0 0 15px var(--neon-soft);
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* BOTÃO LOGIN */
+#loginBtn {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #ff3b3b, #ff6a6a);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#loginBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--neon-soft);
+}
+
+/* ===============================
+   BUSCA MODERNA
+================================ */
+.search-box {
+    margin: 35px auto;
+    text-align: center;
+}
+
+.search-box input {
+    width: 280px;
+    padding: 14px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-box button {
+    margin-left: 10px;
+    padding: 14px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+
+    background: var(--neon);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    box-shadow: 0 0 18px var(--neon-soft);
+    transform: translateY(-2px);
+}
+
+/* ===============================
+   CARROSSEL 3D FUTURISTA
+================================ */
+.carousel-container {
+    width: 100%;
+    height: 320px;
+    perspective: 1200px;
+    margin-top: 30px;
+}
+
+.carousel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+.carousel-item {
+    width: 190px;
+    height: 270px;
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    margin-left: -95px;
+
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.8),
+        0 0 25px rgba(255,59,59,0.15);
+
+    transition: 0.4s;
+}
+
+.carousel-item:hover img {
+    transform: scale(1.12);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.9),
+        0 0 35px var(--neon-soft);
+}
+
+/* ===============================
+   GRID DE FILMES (GLASS)
+================================ */
+.movies-grid {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+.movie-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.movie-card h3 {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.movie-card p {
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* ===============================
+   MODAL FUTURISTA
+================================ */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    width: 70%;
+    max-width: 900px;
+    padding: 30px;
+
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+
+    animation: modalIn 0.4s ease;
+}
+
+@keyframes modalIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close {
+    float: right;
+    font-size: 32px;
+    cursor: pointer;
+    color: #ff6a6a;
+}
+
+/* ===============================
+   LOGIN POPUP
+================================ */
+.modal-login {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+
+    width: 340px;
+    padding: 35px;
+    text-align: center;
+}
+
+.modal-login h2 {
+    margin-bottom: 15px;
+}
+
+.modal-login input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    outline: none;
+}
+
+.modal-login button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+
+    background: var(--neon);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.modal-login button:hover {
+    box-shadow: 0 0 20px var(--neon-soft);
+    transform: scale(1.05);
+}
+
+/* ===============================
+   RESPONSIVIDADE - CELULAR
+================================ */
+@media (max-width: 768px) {
+
+    /* ===== NAVBAR ===== */
+    .topbar {
+        padding: 14px 18px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    #loginBtn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    /* ===== BUSCA ===== */
+    .search-box {
+        margin: 25px 15px;
+    }
+
+    .search-box input {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .search-box button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    /* ===== CARROSSEL ===== */
+    .carousel-container {
+        height: 240px;
+        margin-top: 20px;
+    }
+
+    .carousel-item {
+        width: 140px;
+        height: 200px;
+        margin-left: -70px;
+    }
+
+    .carousel-item img {
+        border-radius: 12px;
+    }
+
+    /* ===== GRID FILMES ===== */
+    .movies-grid {
+        padding: 18px;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .movie-card h3 {
+        font-size: 13px;
+    }
+
+    .movie-card p {
+        font-size: 11px;
+    }
+
+    /* ===== MODAL FILME ===== */
+    .modal-content {
+        width: 92%;
+        padding: 20px;
+    }
+
+    .modal-content img {
+        float: none !important;
+        display: block;
+        margin: 0 auto 15px;
+        width: 160px !important;
+    }
+
+    .close {
+        font-size: 28px;
+    }
+
+    /* ===== LOGIN MODAL ===== */
+    .modal-login {
+        width: 90%;
+        padding: 25px;
+    }
+}
+
+/* ===============================
+   CELULARES PEQUENOS
+================================ */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .carousel-container {
+        height: 210px;
+    }
+
+    .carousel-item {
+        width: 120px;
+        height: 180px;
+        margin-left: -60px;
+    }
+
+    .movie-card {
+        padding: 10px;
+    }
+
+    .movie-card img {
+        border-radius: 10px;
+    }
+}
+/* ===== BOTÃO FAVORITO ===== */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: rgba(0,0,0,0.6);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+}
+
+.favorite-btn.active {
+    color: #ff3b3b;
+    text-shadow: 0 0 10px rgba(255,59,59,0.8);
+}
+
+/* ===== BOTÃO MEUS FAVORITOS ===== */
+.search-box button:last-child {
+    margin-left: 10px;
+    background: transparent;
+    border: 2px solid #ff3b3b;
+    color: #ff3b3b;
+}
+
+.search-box button:last-child:hover {
+    background: #ff3b3b;
+    color: white;
+}
+
+/* ===============================
+   FIX RESPONSIVO DEFINITIVO
+================================ */
+
+/* Evita QUALQUER overflow horizontal */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* SEARCH BOX SEMPRE FLEX */
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ===============================
+   TABLET E MOBILE
+================================ */
+@media (max-width: 768px) {
+
+    /* ===== NAVBAR ===== */
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .user-area {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .user-name {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    /* ===== BUSCA ===== */
+    .search-box {
+        margin: 20px 12px;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    /* ===== CARROSSEL (DESLIGA 3D NO MOBILE) ===== */
+    .carousel-container {
+        height: auto;
+        perspective: none;
+        overflow: hidden;
+    }
+
+    .carousel {
+        display: flex;
+        gap: 14px;
+        padding: 15px;
+        transform: none !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .carousel::-webkit-scrollbar {
+        display: none;
+    }
+
+    .carousel-item {
+        position: relative;
+        left: 0;
+        top: 0;
+        margin: 0;
+        transform: none !important;
+        width: 140px;
+        height: 210px;
+        scroll-snap-align: center;
+        flex-shrink: 0;
+    }
+
+    /* ===== GRID ===== */
+    .movies-grid {
+        padding: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 16px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-content {
+        width: 94%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-content img {
+        float: none !important;
+        display: block;
+        margin: 0 auto 15px;
+        width: 150px !important;
+    }
+}
+
+/* ===============================
+   CELULARES PEQUENOS
+================================ */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .carousel-item {
+        width: 120px;
+        height: 180px;
+    }
+
+    .movie-card h3 {
+        font-size: 12px;
+    }
+
+    .movie-card p {
+        font-size: 11px;
+    }
+}
